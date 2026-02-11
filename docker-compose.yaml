@@ -1,0 +1,39 @@
+services:
+    qbittorrent-nox:
+        image: qbittorrentofficial/qbittorrent-nox:latest
+        container_name: qbittorrent-nox
+        ports:
+            - 6881:6881/tcp
+            - 6881:6881/udp
+            - 8080:8080/tcp
+        networks:
+            - media_serv_net
+
+    jellyfin:
+        image: jellyfin/jellyfin
+        container_name: jellyfin
+        ports:
+            - 8096:8096/tcp
+            - 7359:7359/udp
+        networks:
+            - media_serv_net
+        volumes:
+            - /Users/antoinedb/Documents/config:/config
+            - /Users/antoinedb/Documents/cache:/cache
+            - media:/media
+        environment:
+            - JELLYFIN_PublishedServerUrl=http://media.antoinedebeco.com
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+
+networks:
+    media_serv_net:
+        driver: bridge
+
+volumes:
+    media:
+        driver: local
+        driver_opts:
+            type: none
+            device: /Users/antoinedb/Movies 
+            o: bind
